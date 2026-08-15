@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>English Quest - The Missing Trophy</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+    <div class="game-container">
+
+
+        <!-- ========================= -->
+        <!-- START SCREEN -->
+        <!-- ========================= -->
+
+        <div id="startScreen">
+
+            <h1>🕵️‍♀️ English Quest</h1>
+
+            <h2>The Missing Trophy 🏆</h2>
+
+            <p>
+                The school trophy has disappeared!
+            </p>
+
+            <p>
+                You are the detective.
+                Find the clues and solve the mystery.
+            </p>
+
+            <button onclick="startGame()">
+                START GAME 🎮
+            </button>
+
+        </div>
+
+
+
+        <!-- ========================= -->
+        <!-- MISSION 1 -->
+        <!-- ========================= -->
+
+        <div id="mission1" style="display: none;">
+
+
+            <div class="game-info">
+
+                <span>
+                    ⭐ Score:
+                    <span id="score">0</span>
+                </span>
+
+                <span>
+                    ❤️ Lives:
+                    <span id="lives">3</span>
+                </span>
+
+            </div>
+
+
+            <h1>🔐 Mission 1</h1>
+
+            <h2>Find the Clues</h2>
+
+            <p>
+                Investigate the classroom and find the three clues.
+            </p>
+
+
+            <!-- CLUES -->
+
+            <div id="clues" class="clues">
+
+
+                <button
+                    id="boxClue"
+                    onclick="findClue('box')">
+
+                    📦 Empty Box
+
+                </button>
+
+
+                <button
+                    id="footprintsClue"
+                    onclick="findClue('footprints')">
+
+                    👟 Footprints
+
+                </button>
+
+
+                <button
+                    id="noteClue"
+                    onclick="findClue('note')">
+
+                    📄 Mysterious Note
+
+                </button>
+
+
+            </div>
+
+
+            <!-- CHALLENGE -->
+
+            <div id="challenge" style="display: none;">
+
+                <h3 id="challengeTitle">
+                    🔎 Clue
+                </h3>
+
+                <p id="challengeQuestion"></p>
+
+                <div id="answers"></div>
+
+                <p id="result"></p>
+
+            </div>
+
+
+            <!-- MISSION 1 COMPLETE -->
+
+            <div id="missionComplete" style="display: none;">
+
+                <h2>🎉 Mission Complete!</h2>
+
+                <p>
+                    You found all the important clues.
+                </p>
+
+                <p>
+                    The mystery is getting closer to being solved...
+                </p>
+
+                <p>
+                    ⭐ Score:
+                    <span id="finalScore">0</span>
+                </p>
+
+                <button onclick="goToMission2()">
+                    CONTINUE 🔎
+                </button>
+
+            </div>
+
+
+        </div>
+        <!-- END MISSION 1 -->
+
+
+
+        <!-- ========================= -->
+        <!-- GAME OVER -->
+        <!-- ========================= -->
+
+        <div id="gameOver" style="display: none;">
+
+            <h2>💔 Game Over</h2>
+
+            <p>
+                You ran out of lives!
+            </p>
+
+            <p>
+                The mystery remains unsolved...
+            </p>
+
+            <button onclick="goToHome()">
+                ↩ Back to Home
+            </button>
+
+        </div>
+        <!-- END GAME OVER -->
+
+
+
+        <!-- ========================= -->
+        <!-- MISSION 2 -->
+        <!-- ========================= -->
+
+        <div id="mission2" style="display: none;">
+
+
+            <div class="game-info">
+
+                <span>
+                    ⭐ Score:
+                    <span id="score2">0</span>
+                </span>
+
+                <span>
+                    ❤️ Lives:
+                    <span id="lives2">3</span>
+                </span>
+
+            </div>
+
+
+            <h1>🔎 Mission 2</h1>
+
+            <h2>Find the Suspect</h2>
+
+            <p>
+                You found the clues.
+                Now you must discover who could have taken the trophy.
+            </p>
+
+
+            <!-- SUSPECTS -->
+
+            <div id="suspects" class="clues">
+
+
+                <button
+                    id="peterSuspect"
+                    onclick="investigateSuspect('peter')">
+
+                    🧑 Peter
+
+                </button>
+
+
+                <button
+                    id="teacherSuspect"
+                    onclick="investigateSuspect('teacher')">
+
+                    👩‍🏫 The Teacher
+
+                </button>
+
+
+                <button
+                    id="saidSuspect"
+                    onclick="investigateSuspect('said')">
+
+                    👤 Said
+
+                </button>
+
+
+            </div>
+
+
+            <!-- SUSPECT CHALLENGE -->
+
+            <div
+                id="suspectChallenge"
+                style="display: none;">
+
+                <h3 id="suspectTitle">
+                    🔎 Investigation
+                </h3>
+
+                <p id="suspectQuestion"></p>
+
+                <div id="suspectAnswers"></div>
+
+                <p id="suspectResult"></p>
+
+            </div>
+
+
+            <!-- MISSION 2 COMPLETE -->
+
+            <div
+                id="mission2Complete"
+                style="display: none;">
+
+                <h2>🎉 Mission Complete!</h2>
+
+                <p>
+                    You investigated all three suspects.
+                </p>
+
+                <p>
+                    But the mystery is not over...
+                </p>
+
+                <p>
+                    🔐 The final clue is waiting for you.
+                </p>
+
+                <p>
+                    ⭐ Score:
+                    <span id="mission2FinalScore">0</span>
+                </p>
+
+                <button onclick="goToMission3()">
+                    CONTINUE 🧩
+                </button>
+
+            </div>
+
+
+        </div>
+        <!-- END MISSION 2 -->
+
+
+
+        <!-- ========================= -->
+        <!-- MISSION 3 -->
+        <!-- ========================= -->
+
+        <div id="mission3" style="display: none;">
+
+
+            <div class="game-info">
+
+                <span>
+                    ⭐ Score:
+                    <span id="score3">0</span>
+                </span>
+
+                <span>
+                    ❤️ Lives:
+                    <span id="lives3">3</span>
+                </span>
+
+            </div>
+
+
+            <h1>🧩 Mission 3</h1>
+
+            <h2>The Final Clue</h2>
+
+            <p>
+                You found a mysterious note.
+                Now you must discover what really happened to the trophy.
+            </p>
+
+
+            <!-- FINAL CHALLENGES -->
+
+            <div
+                id="mission3Challenges"
+                class="clues">
+
+
+                <button
+                    id="noteChallenge"
+                    onclick="startFinalChallenge('note')">
+
+                    🔐 Unlock the Note
+
+                </button>
+
+
+                <button
+                    id="cameraChallenge"
+                    onclick="startFinalChallenge('camera')">
+
+                    📹 Check the Camera
+
+                </button>
+
+
+                <button
+                    id="trophyChallenge"
+                    onclick="startFinalChallenge('trophy')">
+
+                    🏆 Find the Trophy
+
+                </button>
+
+
+            </div>
+
+
+            <!-- FINAL CHALLENGE -->
+
+            <div
+                id="finalChallenge"
+                style="display: none;">
+
+                <h3 id="finalChallengeTitle">
+                    🧩 Final Challenge
+                </h3>
+
+                <p id="finalChallengeQuestion"></p>
+
+                <div id="finalAnswers"></div>
+
+                <p id="finalResult"></p>
+
+            </div>
+
+
+            <!-- MYSTERY SOLVED -->
+
+            <div
+                id="mysterySolved"
+                style="display: none;">
+
+                <h2>🏆 Mystery Solved!</h2>
+
+                <p>
+                    You discovered what happened to the trophy!
+                </p>
+
+                <p>
+                    🎉 Congratulations, detective!
+                </p>
+
+                <p>
+    ⭐ Final Score:
+    <span id="finalGameScore">0</span>
+</p>
+
+<button onclick="goToHome()" id="returnHomeButton">
+    🏠 VOLVER AL INICIO
+</button>
+
+            </div>
+
+
+        </div>
+        <!-- END MISSION 3 -->
+
+
+    </div>
+    <!-- END GAME CONTAINER -->
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
